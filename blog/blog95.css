@@ -51,9 +51,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .desktop {
   max-width: var(--max-w);
-  /* Sits a little left of centre: 0.35 of the spare width goes on the left
-     (0.5 would be centred), the rest shows wallpaper on the right. */
-  margin: 0 auto 0 max(0px, calc((100% - var(--max-w)) * 0.35));
+  /* Sits a little right of centre: 0.65 of the spare width goes on the left
+     (0.5 would be centred), the rest on the right. */
+  margin: 0 auto 0 max(0px, calc((100% - var(--max-w)) * 0.65));
   padding: 24px 16px 40px;
 }
 

@@ -34,8 +34,18 @@
   margin-bottom: 10px;
   border-bottom: 2px groove var(--face-light);
 }
-.sim__play { min-width: 76px; font-weight: bold; text-align: center; }
-.sim .btn95:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+/* Larger, high-contrast buttons so the controls stand out from the grey. */
+.sim__toolbar .btn95 {
+  padding: 8px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  background: #fff;
+  outline: 1px solid #000;
+}
+.sim__toolbar .btn95:hover { background: #ffffcc; }
+.sim__toolbar .sim__play { min-width: 104px; background: #000080; color: #fff; }
+.sim__toolbar .sim__play:hover { background: #0000c0; }
+.sim__toolbar .btn95:focus-visible { outline: 2px dotted #000; outline-offset: 2px; }
 .sim__speed { display: flex; align-items: center; gap: 8px; margin-left: 6px; }
 
 /* Win95 trackbar: sunken groove + raised thumb */
