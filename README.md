@@ -4,17 +4,21 @@ Personal portfolio. Plain HTML/CSS/JS, no build step — deploys automatically v
 
 ## Structure
 
-- `index.html` — page markup (Projects / About / Connect sections)
-- `style.css` — all styling (CSS variables at the top control color/font/spacing)
-- `script.js` — nav scroll state + scroll-reveal animation
+- `index.html` — landing page (welcome, readme, contacts)
+- `projects/index.html` — "My work" page
+- `blog/index.html` — list of blog posts; each post has its own folder under `blog/`
+- `llm-policy/index.html` — my llm policy
+- `style.css` — styling for the landing, My work and Blogs pages
+- `blog/blog95.css` — styling for the posts and the llm policy page
+- `script.js` — taskbar clock
 
 ## Adding a project
 
-Duplicate an `<article class="card">` block in the Projects section of `index.html` and edit its title, description, stat line, tags, and repo link.
+Duplicate an `<article class="project-card">` block in `projects/index.html`.
 
-## Adding writing / blog posts
+## Adding a blog post
 
-The Connect section currently shows a single muted line since there's nothing published yet. Once you have a post, replace the `<p class="writing">` line with a small list of links (title + date), same pattern as the tags list.
+Copy an existing post folder under `blog/`, then add a `<li class="post-entry">` to `blog/index.html`.
 
 ## Local preview
 

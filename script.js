@@ -11,7 +11,3 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 1000 * 30);
-
-// Footer year, so it never goes stale.
-const yearEl = document.getElementById("footer-year");
-if (yearEl) yearEl.textContent = new Date().getFullYear();

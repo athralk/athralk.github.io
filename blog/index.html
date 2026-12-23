@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blogs - athralk</title>
+<meta name="description" content="Blog posts by athralk on chips, FPGAs and routing." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23008080'/%3E%3Crect x='2' y='2' width='12' height='9' fill='%23c0c0c0'/%3E%3Crect x='3' y='3' width='10' height='7' fill='%233a8dde'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<!-- ============================== DESKTOP ============================== -->
+<div class="desktop">
+
+  <!-- Desktop icons: click one to open that page or jump to a window below. -->
+  <nav class="desktop-icons" aria-label="Quick navigation">
+    <a href="../index.html#hero" class="desktop-icon">
+      <img src="../assets/icons/icon-computer.svg" alt="" width="32" height="32" />
+      <span>Home</span>
+    </a>
+    <a href="../projects/index.html" class="desktop-icon">
+      <img src="../assets/icons/icon-folder.svg" alt="" width="32" height="32" />
+      <span>My work</span>
+    </a>
+    <a href="index.html" class="desktop-icon">
+      <img src="../assets/icons/icon-doc.svg" alt="" width="32" height="32" />
+      <span>Blogs</span>
+    </a>
+    <a href="../index.html#about" class="desktop-icon">
+      <img src="../assets/icons/icon-doc.svg" alt="" width="32" height="32" />
+      <span>readme.txt</span>
+    </a>
+    <a href="../index.html#connect" class="desktop-icon">
+      <img src="../assets/icons/icon-contact.svg" alt="" width="32" height="32" />
+      <span>Connect</span>
+    </a>
+    <a href="../llm-policy/index.html" class="desktop-icon">
+      <img src="../assets/icons/icon-doc.svg" alt="" width="32" height="32" />
+      <span>my llm policy</span>
+    </a>
+    <!-- SRA Webring: pixel-art redraw of the SRA "khopdi" skull, in the same
+         16x16 Win95 icon style as the others (assets/icons/icon-webring.svg). -->
+    <a href="https://sravjti.in/webring/" class="desktop-icon" title="SRA Webring">
+      <img src="../assets/icons/icon-webring.svg" alt="" width="32" height="32" />
+      <span>SRA Webring</span>
+    </a>
+  </nav>
+
+  <main class="windows">
+
+    <!-- ============================ WRITING WINDOW ============================
+         HOW TO ADD A BLOG POST:
+         1. Copy gpu-project/ as a template for the new post folder
+            (it already has blog95.css wired up — the same Win95 look
+            as the rest of the site).
+         2. Write the post in <new-folder>/index.html.
+         3. Copy one <li class="post-entry"> block below and point its link
+            at the new post. Newest post goes first.
+    ============================================================================= -->
+    <section class="window" id="writing">
+      <div class="title-bar">
+        <img src="../assets/icons/icon-doc.svg" alt="" class="title-bar__icon" width="14" height="14" />
+        <span class="title-bar__text">blog.exe</span>
+        <div class="title-bar__controls" aria-hidden="true">
+          <span>_</span><span>&#9633;</span><span>&times;</span>
+        </div>
+      </div>
+      <div class="window-body">
+        <p class="back-row"><a href="../index.html" class="btn95 btn95--back">&larr; Back to desktop</a></p>
+        <ul class="posts">
+          <!-- Post entry — duplicate for each new post -->
+          <li class="post-entry">
+            <a href="fastasic-routing/index.html" class="post-entry__link">
+              <img src="../assets/icons/icon-doc.svg" alt="" width="20" height="20" />
+              <span class="post-entry__body">
+                <span class="post-entry__title">Negotiating for tracks</span>
+                <span class="post-entry__desc">How FastASIC routes differently from OpenROAD, with an interactive router simulation.</span>
+              </span>
+            </a>
+          </li>
+          <li class="post-entry">
+            <a href="10baset/index.html" class="post-entry__link">
+              <img src="../assets/icons/icon-doc.svg" alt="" width="20" height="20" />
+              <span class="post-entry__body">
+                <span class="post-entry__title">10Mbps Ethernet with TinyTapeout Format</span>
+                <span class="post-entry__desc">Building a half-duplex 10BASE-T Ethernet ASIC in Hardcaml, taped out on TinyTapeout, tested on real hardware.</span>
+              </span>
+            </a>
+          </li>
+          <li class="post-entry">
+            <a href="gpu-project/index.html" class="post-entry__link">
+              <img src="../assets/icons/icon-doc.svg" alt="" width="20" height="20" />
+              <span class="post-entry__body">
+                <span class="post-entry__title">Creating my own GPU</span>
+                <span class="post-entry__desc">Blog on how I created and synthesised my own Risc-V compliant GPU.</span>
+              </span>
+            </a>
+          </li>
+          <!-- End post entry -->
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- ============================== TASKBAR ============================== -->
+<footer class="taskbar">
+  <!-- Start menu: built with native <details>/<summary>, no JS needed. -->
+  <details class="start-menu">
+    <summary class="start-button">
+      <img src="../assets/icons/icon-flag.svg" alt="" width="16" height="16" />
+      Start
+    </summary>
+    <ul class="start-menu__list">
+      <li><a href="../index.html#hero">Home</a></li>
+      <li><a href="../projects/index.html">My work</a></li>
+      <li><a href="index.html">Blogs</a></li>
+      <li><a href="../index.html#about">readme.txt</a></li>
+      <li><a href="../index.html#connect">Connect</a></li>
+      <li><a href="../llm-policy/index.html">my llm policy</a></li>
+      <li class="start-menu__sep" role="separator"></li>
+      <li><a href="https://sravjti.in/webring/">SRA Webring</a></li>
+    </ul>
+  </details>
+
+  <a href="../index.html" class="btn95 btn95--back taskbar__back">&larr; Back to desktop</a>
+
+  <div class="taskbar__spacer"></div>
+
+  <div class="taskbar__clock" id="clock">--:--</div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

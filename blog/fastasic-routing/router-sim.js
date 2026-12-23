@@ -158,4 +158,15 @@ $('reset').onclick=()=>{ seed=Math.floor(Math.random()*1e9); reset(); };
 $('speed').oninput=()=>{ if(timer){ stop(); play(); } };
 window.addEventListener('resize', ()=>drawChart($('chart1'),A,B));
 reset();
+
+// Start by itself once the grids scroll into view (not for visitors who ask
+// their system for reduced motion).
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const seen=new IntersectionObserver(entries=>{
+    if (!entries.some(e=>e.isIntersecting)) return;
+    seen.disconnect();
+    if (!timer && A.round===0) play();
+  }, {threshold:0.4});
+  seen.observe($('cvA'));
+}
 })();

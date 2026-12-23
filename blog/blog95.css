@@ -123,6 +123,18 @@ ul { list-style: none; margin: 0; padding: 0; }
   border-color: #404040 var(--face-light) var(--face-light) #404040;
 }
 
+/* Back links: navy so they stand out from the grey. One sits at the top of
+   the window, one in the taskbar so it's reachable while scrolled down. */
+.btn95--back, .post a.btn95--back {
+  background: #000080;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+}
+.btn95--back:hover { background: #0000c0; }
+.btn95--back:focus-visible { outline: 2px dotted #000; outline-offset: 2px; }
+.taskbar__back { padding: 3px 10px; white-space: nowrap; }
+
 /* ============================================================================
    POST TYPOGRAPHY
    ============================================================================ */
@@ -334,13 +346,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .start-menu__list li a:hover { background: #000080; color: #fff; }
 
-.desktop-footer {
-  color: var(--text-invert);
-  text-shadow: 1px 1px 0 #000;
-  font-size: 12px;
-  text-align: center;
-  margin: 20px 0 0;
-}
 
 @media (max-width: 760px) {
   .window-body { padding: 16px; }

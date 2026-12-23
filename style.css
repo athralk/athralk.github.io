@@ -223,6 +223,19 @@ img { display: block; image-rendering: pixelated; }
 }
 .btn95--primary { font-weight: bold; }
 
+/* Back links: navy so they stand out from the grey. One sits at the top of
+   the window, one in the taskbar so it's reachable while scrolled down. */
+.btn95--back, .post a.btn95--back {
+  background: #000080;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+}
+.btn95--back:hover { background: #0000c0; }
+.btn95--back:focus-visible { outline: 2px dotted #000; outline-offset: 2px; }
+.taskbar__back { padding: 3px 10px; white-space: nowrap; }
+.back-row { margin: 0 0 16px; }
+
 /* Chip preview: sits inside its own little nested window, always visible
    (the geometry is small enough — ~170px wide — to fit any screen). Dark
    backdrop makes the chip read like a product/datasheet photo rather than
@@ -470,13 +483,6 @@ img { display: block; image-rendering: pixelated; }
 /* ============================================================================
    FOOTER
    ============================================================================ */
-.desktop-footer {
-  color: var(--text-invert);
-  text-shadow: 1px 1px 0 #000;
-  font-size: 12px;
-  text-align: center;
-  margin: 24px 0 0;
-}
 
 /* ============================================================================
    TASKBAR
@@ -575,9 +581,17 @@ img { display: block; image-rendering: pixelated; }
    RESPONSIVE
    ============================================================================ */
 @media (max-width: 760px) {
-  /* The fixed icon column doesn't have room on narrow screens — hide it
-     and rely on the Start menu for navigation instead. */
-  .desktop-icons { display: none; }
+  /* No room for a fixed side column on narrow screens: the icons become a
+     wrapping row above the windows. */
+  .desktop-icons {
+    position: static;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    margin-bottom: 16px;
+  }
+  .desktop-icon { width: 76px; }
   .desktop { padding-left: 16px; }
 
   .window-body--hero { flex-direction: column; align-items: stretch; }

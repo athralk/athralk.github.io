@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My work - athralk</title>
+<meta name="description" content="Projects by athralk: GPU kernels, RTL and hardware accelerators." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23008080'/%3E%3Crect x='2' y='2' width='12' height='9' fill='%23c0c0c0'/%3E%3Crect x='3' y='3' width='10' height='7' fill='%233a8dde'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<!-- ============================== DESKTOP ============================== -->
+<div class="desktop">
+
+  <!-- Desktop icons: click one to open that page or jump to a window below. -->
+  <nav class="desktop-icons" aria-label="Quick navigation">
+    <a href="../index.html#hero" class="desktop-icon">
+      <img src="../assets/icons/icon-computer.svg" alt="" width="32" height="32" />
+      <span>Home</span>
+    </a>
+    <a href="index.html" class="desktop-icon">
+      <img src="../assets/icons/icon-folder.svg" alt="" width="32" height="32" />
+      <span>My work</span>
+    </a>
+    <a href="../blog/index.html" class="desktop-icon">
+      <img src="../assets/icons/icon-doc.svg" alt="" width="32" height="32" />
+      <span>Blogs</span>
+    </a>
+    <a href="../index.html#about" class="desktop-icon">
+      <img src="../assets/icons/icon-doc.svg" alt="" width="32" height="32" />
+      <span>readme.txt</span>
+    </a>
+    <a href="../index.html#connect" class="desktop-icon">
+      <img src="../assets/icons/icon-contact.svg" alt="" width="32" height="32" />
+      <span>Connect</span>
+    </a>
+    <a href="../llm-policy/index.html" class="desktop-icon">
+      <img src="../assets/icons/icon-doc.svg" alt="" width="32" height="32" />
+      <span>my llm policy</span>
+    </a>
+    <!-- SRA Webring: pixel-art redraw of the SRA "khopdi" skull, in the same
+         16x16 Win95 icon style as the others (assets/icons/icon-webring.svg). -->
+    <a href="https://sravjti.in/webring/" class="desktop-icon" title="SRA Webring">
+      <img src="../assets/icons/icon-webring.svg" alt="" width="32" height="32" />
+      <span>SRA Webring</span>
+    </a>
+  </nav>
+
+  <main class="windows">
+
+    <!-- ============================ PROJECTS WINDOW ============================
+         HOW TO ADD A PROJECT:
+         Copy one <article class="project-card"> block and edit its title,
+         description, stat line, tags, and repo link.
+    ============================================================================= -->
+    <section class="window" id="projects">
+      <div class="title-bar">
+        <img src="../assets/icons/icon-folder.svg" alt="" class="title-bar__icon" width="14" height="14" />
+        <span class="title-bar__text">C:\Projects</span>
+        <div class="title-bar__controls" aria-hidden="true">
+          <span>_</span><span>&#9633;</span><span>&times;</span>
+        </div>
+      </div>
+      <div class="window-body">
+        <p class="back-row"><a href="../index.html" class="btn95 btn95--back">&larr; Back to desktop</a></p>
+        <div class="projects">
+
+          <!-- Project entry — duplicate for each new project -->
+          <article class="project-card">
+            <div class="project-card__header">
+              <img src="../assets/icons/icon-folder.svg" alt="" width="20" height="20" />
+              <h3 class="project-card__title">TinyGPU</h3>
+            </div>
+            <p class="project-card__desc">A custom SIMD vector accelerator wired into a RISC-V core — running on real FPGA silicon, not simulation.</p>
+            <p class="project-card__stat">15.61x speed up compared to CVA6</p>
+            <div class="tags">
+              <span class="tag">Verilog RTL</span>
+              <span class="tag">Computer Architecture</span>
+              <span class="tag">Vivado</span>
+              <span class="tag">Instruction and data parallelism</span>
+            </div>
+            <a href="https://github.com/athralk/TinyGPU" target="_blank" rel="noopener" class="btn95">
+              View repo
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__header">
+              <img src="../assets/icons/icon-folder.svg" alt="" width="20" height="20" />
+              <h3 class="project-card__title">CUDA GEMM Optimizations</h3>
+            </div>
+            <p class="project-card__desc">Hand-written CUDA GEMM kernels, iteratively optimized against cuBLAS using NSight Compute profiling.</p>
+            <p class="project-card__stat">Naive → optimized, benchmarked in GFLOPs across matrix sizes</p>
+            <div class="tags">
+              <span class="tag">CUDA</span>
+              <span class="tag">C++</span>
+              <span class="tag">NSight Compute</span>
+            </div>
+            <a href="https://github.com/athralk/GEMM_Optimisations_CUDA" target="_blank" rel="noopener" class="btn95">
+              View repo
+            </a>
+          </article>
+          <!-- End project entry -->
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- ============================== TASKBAR ============================== -->
+<footer class="taskbar">
+  <!-- Start menu: built with native <details>/<summary>, no JS needed. -->
+  <details class="start-menu">
+    <summary class="start-button">
+      <img src="../assets/icons/icon-flag.svg" alt="" width="16" height="16" />
+      Start
+    </summary>
+    <ul class="start-menu__list">
+      <li><a href="../index.html#hero">Home</a></li>
+      <li><a href="index.html">My work</a></li>
+      <li><a href="../blog/index.html">Blogs</a></li>
+      <li><a href="../index.html#about">readme.txt</a></li>
+      <li><a href="../index.html#connect">Connect</a></li>
+      <li><a href="../llm-policy/index.html">my llm policy</a></li>
+      <li class="start-menu__sep" role="separator"></li>
+      <li><a href="https://sravjti.in/webring/">SRA Webring</a></li>
+    </ul>
+  </details>
+
+  <a href="../index.html" class="btn95 btn95--back taskbar__back">&larr; Back to desktop</a>
+
+  <div class="taskbar__spacer"></div>
+
+  <div class="taskbar__clock" id="clock">--:--</div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>
