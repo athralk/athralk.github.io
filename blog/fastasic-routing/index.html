@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Negotiating for tracks: how FastASIC routes differently from OpenROAD</title>
+<meta name="description" content="How OpenROAD and FastASIC settle the contest for routing space: two negotiated-congestion pricing schemes compared, with an interactive simulation." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23008080'/%3E%3Crect x='2' y='2' width='12' height='9' fill='%23c0c0c0'/%3E%3Crect x='3' y='3' width='10' height='7' fill='%233a8dde'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../blog95.css" />
+<link rel="stylesheet" href="router-sim.css" />
+</head>
+<body>
+
+<div class="desktop">
+  <main class="windows">
+    <section class="window">
+      <div class="title-bar">
+        <img src="../../assets/icons/icon-doc.svg" alt="" class="title-bar__icon" width="14" height="14" />
+        <span class="title-bar__text">negotiating_for_tracks.txt - Notepad</span>
+        <div class="title-bar__controls" aria-hidden="true">
+          <span>_</span><span>&#9633;</span><span>&times;</span>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="post">
+          <p class="post__back"><a href="../../index.html" class="btn95">&larr; Back to desktop</a></p>
+
+          <h1 class="post__title">Negotiating for tracks</h1>
+          <p class="post__subtitle">On the algorithms by which two routers settle the contest for routing space.</p>
+
+          <p>A router's hard part isn't finding <em>a</em> path for one wire. It's finding paths for hundreds of thousands of wires that all want the same few tracks. Two wires cannot share a track, so someone must give way. The question is <strong>who gives way, and by what rule</strong>.</p>
+          <p>OpenROAD and FastASIC both answer with <em>negotiation</em>. Wires may overlap at first. Contested space is then made more expensive, round after round, until the wires spread out. Each wire is redrawn with A*, the shortest-path search, using these changing prices. This idea comes from FPGA routing (PathFinder, McMurchie and Ebeling, 1995).</p>
+
+          <h1>1. The price of a cell</h1>
+          <p>Everything comes down to one number: what it costs a wire to pass through a cell. The two schemes compute it differently.</p>
+
+          <div class="formulas">
+            <div class="formula sunken">
+              <div class="formula__name">OpenROAD style</div>
+              <div class="formula__main">cost = 1 + <i>P</i></div>
+              <div class="formula__sub"><i>P</i> grows by a fixed amount <i>k</i> each round the cell has a violation</div>
+            </div>
+            <div class="formula sunken">
+              <div class="formula__name">FastASIC</div>
+              <div class="formula__main">cost = (1 + <i>h</i>) &times; (1 + <i>p</i> &times; <i>n</i>)</div>
+              <div class="formula__sub"><i>p</i> = 0.5 &times; 1.5<sup><i>r</i></sup></div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <tr><th scope="row"><i>n</i></th><td>how many other wires are already in the cell <em>now</em></td></tr>
+              <tr><th scope="row"><i>p</i></th><td>the <em>present</em> penalty: the price per conflicting wire in round <i>r</i></td></tr>
+              <tr><th scope="row"><i>h</i></th><td>the <em>history</em>: how many rounds this cell has been contested so far</td></tr>
+              <tr><th scope="row"><i>P</i></th><td>the OpenROAD-style penalty, raised by <i>k</i> per violation and round</td></tr>
+            </table>
+          </div>
+
+          <p>Two things differ. First, FastASIC's penalty is <em>multiplied</em> by 1.5 each round, where the fixed scheme <em>adds</em> a constant. Second, FastASIC multiplies the present price by the history factor. A cell that has been fought over for many rounds becomes expensive at its root, even while it happens to be free.</p>
+          <p>Here is how the present penalty grows round by round, taking <i>k</i> = 2 for the fixed scheme:</p>
+
+          <div class="table-wrap">
+            <table class="table--numbers">
+              <tr><th scope="row">Round <i>r</i></th><th scope="col">1</th><th scope="col">2</th><th scope="col">4</th><th scope="col">6</th><th scope="col">8</th><th scope="col">10</th><th scope="col">12</th></tr>
+              <tr><th scope="row">Fixed: <i>k</i> &times; <i>r</i></th><td>2</td><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td></tr>
+              <tr><th scope="row">FastASIC: 0.5 &times; 1.5<sup><i>r</i></sup></th><td>0.75</td><td>1.1</td><td>2.5</td><td>5.7</td><td>12.8</td><td>28.8</td><td>64.9</td></tr>
+            </table>
+          </div>
+
+          <p>FastASIC starts <em>cheaper</em>. In early rounds wires pass straight through each other, so the router sees where the real demand is before anyone commits. By round 10 its price has passed the fixed one, and from then on it roughly doubles every two rounds. A conflict that survives that long becomes too costly to keep, and any wire that has another route takes it.</p>
+
+          <h1>2. The differences</h1>
+          <div class="table-wrap">
+            <table class="table--compare">
+              <thead>
+                <tr><td></td><th scope="col">OpenROAD (FastRoute + TritonRoute)</th><th scope="col">FastASIC (fastpnr)</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">What the router draws</th><td>Free geometry, checked by a design-rule pass afterwards</td><td>Only legal metal, on a precomputed track grid where every node and move already meets spacing, width and via rules</td></tr>
+                <tr><th scope="row">What is negotiated</th><td>Design-rule violation markers: shorts, spacing, end-of-line</td><td>Shared nodes only: &ldquo;two nets want this node&rdquo;, a simple count</td></tr>
+                <tr><th scope="row">Finding conflicts</th><td>A design-rule check each round</td><td>Counters kept up to date as wires are added and removed</td></tr>
+                <tr><th scope="row">Price of a conflict</th><td>Grows by a fixed amount per round</td><td>Grows &times;1.5 per round, times (1 + history)</td></tr>
+                <tr><th scope="row">Rip-up order</th><td>Conflicting wires in a region are cleared, then redrawn</td><td>Each wire is torn up just before it is redrawn, so wires still waiting keep pushing on the earlier ones</td></tr>
+                <tr><th scope="row">When stuck</th><td>Repeated iterations with growing marker cost</td><td>After 3 stalled rounds, wires near the stuck spot are rerouted too and its history is raised</td></tr>
+                <tr><th scope="row">Global routing</th><td>FastRoute: pattern routes, then maze rip-up and reroute</td><td>Pattern routes in Prim order, then PathFinder A* inside growing search windows, stopping early when overflow stalls</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h1>3. Watching it happen</h1>
+          <p>Both schemes below route the same nets through a chokepoint with fewer tracks than the nets that want it. A red box marks two wires on one cell.</p>
+
+          <!-- Interactive demo: styled by router-sim.css, driven by router-sim.js -->
+          <div class="window sim">
+            <div class="title-bar">
+              <img src="../../assets/icons/icon-computer.svg" alt="" class="title-bar__icon" width="14" height="14" />
+              <span class="title-bar__text">router_sim.exe</span>
+              <div class="title-bar__controls" aria-hidden="true">
+                <span>_</span><span>&#9633;</span><span>&times;</span>
+              </div>
+            </div>
+            <div class="sim__body">
+              <div class="sim__toolbar">
+                <button type="button" class="btn95 sim__play" id="play">Route</button>
+                <button type="button" class="btn95" id="step">Step one round</button>
+                <button type="button" class="btn95" id="reset">New nets</button>
+                <label class="sim__speed">Speed <input type="range" id="speed" min="1" max="10" value="5" /></label>
+              </div>
+
+              <div class="sim__panels">
+                <div class="window">
+                  <div class="title-bar"><span class="title-bar__text">OpenROAD style</span></div>
+                  <div class="sim__panel">
+                    <p class="sim__tag">Draw freely, find violations, add a fixed penalty at each one, reroute</p>
+                    <canvas id="cvA" class="sim__screen" width="400" height="400" role="img" aria-label="Routing grid, OpenROAD style"></canvas>
+                    <div class="sim__status"><span>Round: <b id="rA">0</b></span><span>Conflicts: <b id="cA">&ndash;</b></span></div>
+                  </div>
+                </div>
+                <div class="window">
+                  <div class="title-bar"><span class="title-bar__text">FastASIC style</span></div>
+                  <div class="sim__panel">
+                    <p class="sim__tag">Legal metal only; conflict price grows &times;1.5 per round, plus history</p>
+                    <canvas id="cvB" class="sim__screen" width="400" height="400" role="img" aria-label="Routing grid, FastASIC style"></canvas>
+                    <div class="sim__status"><span>Round: <b id="rB">0</b></span><span>Conflicts: <b id="cB">&ndash;</b></span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim__legend">
+                <span><i class="swatch swatch--block"></i>blockage (macro / power strap)</span>
+                <span><i class="swatch swatch--conflict"></i>two nets on one track (conflict)</span>
+                <span><i class="swatch swatch--history"></i>cells that have been contested (history)</span>
+              </div>
+
+              <div class="sim__chart-head">
+                <b>Conflicts left after each round</b>
+                <span class="sim__legend">
+                  <span><i class="line line--a"></i>OpenROAD style</span>
+                  <span><i class="line line--b"></i>FastASIC style</span>
+                </span>
+              </div>
+              <canvas id="chart1" class="sim__screen sim__chart" role="img" aria-label="Line chart of conflicts left after each round for both schemes"></canvas>
+            </div>
+          </div>
+
+          <p class="sim__note">This is a toy simulation of the two pricing schemes on a 20&times;20 grid, not a benchmark of either tool. The chokepoint between the blockages has fewer tracks than the nets that want it. Click &ldquo;New nets&rdquo; to try a different random set.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="desktop-footer">Atharva A. — Comp Arch · <span id="footer-year"></span></p>
+</div>
+
+<footer class="taskbar">
+  <details class="start-menu">
+    <summary class="start-button">
+      <img src="../../assets/icons/icon-flag.svg" alt="" width="16" height="16" />
+      Start
+    </summary>
+    <ul class="start-menu__list">
+      <li><a href="../../index.html#hero">Home</a></li>
+      <li><a href="../../index.html#projects">Projects</a></li>
+      <li><a href="../../index.html#writing">Writing</a></li>
+      <li><a href="../../index.html#about">readme.txt</a></li>
+      <li><a href="../../index.html#connect">Connect</a></li>
+    </ul>
+  </details>
+  <div class="taskbar__spacer"></div>
+  <div class="taskbar__clock" id="clock">--:--</div>
+</footer>
+
+<script src="../../script.js"></script>
+<script src="router-sim.js"></script>
+</body>
+</html>

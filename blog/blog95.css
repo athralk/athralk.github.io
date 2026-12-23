@@ -51,7 +51,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .desktop {
   max-width: var(--max-w);
-  margin: 0 auto;
+  /* Sits a little left of centre: 0.35 of the spare width goes on the left
+     (0.5 would be centred), the rest shows wallpaper on the right. */
+  margin: 0 auto 0 max(0px, calc((100% - var(--max-w)) * 0.35));
   padding: 24px 16px 40px;
 }
 
@@ -227,6 +229,36 @@ ul { list-style: none; margin: 0; padding: 0; }
   border-top: 2px groove var(--face-light);
   margin: 1.8rem 0;
 }
+
+/* Tables: wrap in <div class="table-wrap"> so wide ones scroll on phones. */
+.post .table-wrap {
+  overflow-x: auto;
+  margin: 0 0 1.2rem;
+  background: #fff;
+  border-style: inset;
+  border-width: 2px;
+  border-color: #404040 var(--face-light) var(--face-light) #404040;
+}
+.post table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.post th, .post td {
+  padding: 6px 10px;
+  border: 1px solid var(--face);
+  text-align: left;
+  vertical-align: top;
+}
+.post th, .post thead td {
+  background: var(--face);
+  border: 1px outset var(--face-light);
+}
+.post .table--numbers th, .post .table--numbers td { white-space: nowrap; }
+.post .table--numbers :not(:first-child) { text-align: center; }
+.post .table--compare { min-width: 560px; }
+.post .table--compare tbody th { width: 22%; }
 
 .post a { text-decoration: underline; }
 

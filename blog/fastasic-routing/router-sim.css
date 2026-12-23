@@ -1,0 +1,126 @@
+/* Styles only this post needs: the cost formulas and the router_sim.exe demo.
+   Colours and bevels come from ../blog95.css. */
+
+/* ---------- Formulas ---------- */
+.formulas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 0 1.2rem;
+}
+.formula {
+  background: #fff;
+  padding: 12px;
+  text-align: center;
+}
+.formula__name { font-weight: bold; color: #08246b; }
+.formula__main {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  margin: 6px 0;
+}
+.formula__sub { font-size: 0.85rem; color: #333; }
+
+/* ---------- Simulator ---------- */
+.sim { margin: 0 0 1rem; }
+.sim__body { padding: 10px; }
+
+.sim__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 2px groove var(--face-light);
+}
+.sim__play { min-width: 76px; font-weight: bold; text-align: center; }
+.sim .btn95:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+.sim__speed { display: flex; align-items: center; gap: 8px; margin-left: 6px; }
+
+/* Win95 trackbar: sunken groove + raised thumb */
+.sim__speed input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 130px;
+  height: 24px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+.sim__speed input::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #000;
+  border: 1px inset var(--face-light);
+}
+.sim__speed input::-moz-range-track {
+  height: 2px;
+  background: #000;
+  border: 1px inset var(--face-light);
+}
+.sim__speed input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 20px;
+  margin-top: -9px;
+  background: var(--face);
+  border: 2px outset var(--face-light);
+}
+.sim__speed input::-moz-range-thumb {
+  width: 7px;
+  height: 16px;
+  border-radius: 0;
+  background: var(--face);
+  border: 2px outset var(--face-light);
+}
+.sim__speed input:focus-visible { outline: 1px dotted #000; }
+
+.sim__panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sim__panels > * { min-width: 0; }
+.sim__panel { padding: 8px; }
+.post .sim__tag { font-size: 12px; line-height: 1.4; min-height: 2.8em; margin: 0 0 8px; }
+
+.sim__screen {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border: 2px inset var(--face-light);
+  border-color: #404040 var(--face-light) var(--face-light) #404040;
+}
+.sim__chart { height: 200px; }
+
+.sim__status { display: flex; gap: 4px; margin-top: 6px; font-size: 12px; }
+.sim__status span {
+  flex: 1;
+  padding: 1px 6px;
+  border: 1px inset var(--face-light);
+}
+.sim__status b { font-family: var(--font-mono); }
+
+.sim__legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; }
+.sim__legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.sim__panels + .sim__legend { margin-top: 10px; }
+.swatch { width: 12px; height: 12px; border: 1px solid #000; }
+.swatch--block { background: #808080; }
+.swatch--conflict { background: #fff; border: 2px solid #ff0000; }
+.swatch--history { background: #ffe680; }
+.line { width: 22px; border-top: 2px solid #000080; }
+.line--a { border-top: 2px dashed #c00000; }
+
+.sim__chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 14px 0 6px;
+}
+.post .sim__note { font-size: 0.85rem; font-style: italic; color: #333; }
+
+@media (max-width: 640px) {
+  .formulas, .sim__panels { grid-template-columns: 1fr; }
+  .post .sim__tag { min-height: 0; }
+}
