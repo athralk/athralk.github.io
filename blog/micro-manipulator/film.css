@@ -1,5 +1,5 @@
 /* The film: title on top, animation in the middle, words on the left, figures on the right. */
-.film { position: relative; height: calc(100vh - 64px); height: calc(100dvh - 64px); min-height: 480px; overflow: hidden; background: var(--paper); --side: 23vw; }
+.film { position: relative; height: 100vh; height: 100dvh; min-height: 480px; overflow: hidden; background: var(--paper); --side: 23vw; }
 .film:fullscreen { height: 100vh; }
 .film.idle { cursor: none; }
 #scene { position: absolute; inset: 0; }
@@ -30,7 +30,7 @@
 
 /* Phones: title, figure, animation, words and controls each get their own band, so nothing overlaps. */
 @media (max-width: 800px) {
-  .film { height: calc(100vh - 64px); height: calc(100svh - 64px); min-height: 440px; --top: 134px; --low: 226px; }
+  .film { height: 100vh; height: 100svh; min-height: 440px; --top: 134px; --low: 226px; }
   #name { top: 18px; font-size: 38px; }
   #scene { top: var(--top); bottom: var(--low); }
   #scene canvas { -webkit-mask: linear-gradient(#0000, #000 8% 92%, #0000); mask: linear-gradient(#0000, #000 8% 92%, #0000); }

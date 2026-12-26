@@ -26,7 +26,6 @@
     <button id="full">Full screen</button>
   </div>
 </section>
-<a id="more" href="#readme">How it works, and try it yourself <span aria-hidden="true">↓</span></a>
 
 <main id="readme">
 <section class="intro">
@@ -42,30 +41,14 @@
   <div class="stagebox">
     <div class="view" id="motionView"></div>
     <div class="side">
-      <label class="switch"><input id="moving" type="checkbox" role="switch" checked><i></i><span>Movement <b id="movingText">on</b></span></label>
-      <p class="quiet">Choose a path, or drag the sliders to move it yourself.</p>
+      <p class="label" id="showLabel">Show</p>
+      <div class="choice" role="group" aria-labelledby="showLabel"><button id="whole" aria-pressed="true">Whole machine</button><button id="bare" aria-pressed="false">Moving parts</button></div>
+      <p class="label">Pick a path, or drag a slider to move it yourself</p>
       <div class="modes" id="modes"></div>
       <div id="axes"></div>
-      <label class="switch small"><input id="bare" type="checkbox" role="switch"><i></i><span>Show only the moving parts</span></label>
       <canvas id="inset" role="img" aria-label="Path of the end effector, magnified"></canvas>
     </div>
   </div>
-</section>
-
-<section id="loop" class="tint">
-  <div class="head"><h2>Why it needs feedback</h2><p>A motor alone cannot tell where it ended up. Switch the feedback off, then give it a push.</p></div>
-  <canvas id="loopChart" role="img" aria-label="Target and real position of one motor over time"></canvas>
-  <div class="control">
-    <label class="switch"><input id="feedback" type="checkbox" role="switch" checked><i></i><span>Feedback <b id="feedbackText">on</b></span></label>
-    <button id="target">New target</button><button id="shove">Push it</button><output id="error"></output>
-  </div>
-  <ol class="four">
-    <li><h3>Read</h3><p>The encoder gives the direction of the magnetic field as a number from 0 to 4095.</p></li>
-    <li><h3>Translate</h3><p>The ESP32 adds up whole turns. A table from calibration turns the count into a true angle.</p></li>
-    <li><h3>Compare</h3><p>That angle is held against where the horn should be at this moment.</p></li>
-    <li><h3>Correct</h3><p>The magnetic field in the motor is shifted a little, and the loop starts again 1 ms later.</p></li>
-  </ol>
-  <p class="fine">A simplified simulation, slowed down. It is not recorded data.</p>
 </section>
 
 <section id="encoder">
@@ -73,33 +56,30 @@
   <div class="control">
     <label for="hornAngle">Turn the horn</label>
     <input id="hornAngle" type="range" min="4" max="80.5" step="0.01" value="42">
-    <button id="hornPlay">Pause</button><button id="push">Push the horn</button>
+    <button id="hornPlay">Pause</button>
   </div>
   <div class="pair">
     <figure><div class="view" id="hornView"></div><figcaption>Every second magnet is flipped.</figcaption></figure>
     <figure><div class="view" data-r="field"></div><figcaption>The field around the chip, seen from behind it. Each needle is a tiny compass. The large arrow is what the chip reports.</figcaption></figure>
   </div>
-  <div class="reading">
-    <canvas data-r="dial" role="img" aria-label="Field direction measured by the chip"></canvas>
-    <div>
-      <p class="big"><output data-r="count">0</output><small>of 4096</small></p>
-      <div data-r="bits" aria-label="The same number as 12 bits"></div>
-      <dl><div><dt>Whole turns counted</dt><dd data-r="turns"></dd></div><div><dt>Horn, from the left stop</dt><dd data-r="deg"></dd></div><div><dt>Off target</dt><dd data-r="off"></dd></div></dl>
-    </div>
-    <figure><canvas data-r="chart" role="img" aria-label="The encoder number repeats across the travel; counting the turns makes one straight line"></canvas><figcaption>Coloured: the raw number, which starts again every 11.25°. Dark: the same readings with whole turns added.</figcaption></figure>
-  </div>
-  <p class="fine">Calculated from 17 ideal magnets at their real positions. The chip’s sensors are drawn as four. The correction is slowed down.</p>
+  <p class="fine">Calculated from 17 ideal magnets at their real positions. The chip’s sensors are drawn as four.</p>
 </section>
 
 </main>
-<footer><p><a href="../index.html">&larr; Back to blogs</a></p><p>By <a href="https://github.com/spr4bhu">Shashvat</a>, <a href="https://github.com/athralk">Atharva</a> and Aryan. <a href="https://github.com/spr4bhu/micro-manipulator">Code and files on GitHub</a>. Horn, stage and actuator layout from <a href="https://github.com/0x23/MicroManipulatorStepper">MicroManipulatorStepper</a>, <a href="stl/LICENSE-MicroManipulatorStepper">MIT license</a>.</p></footer>
+<footer id="people" aria-label="Our X accounts">
+  <ul>
+    <li><a href="https://x.com/athralk" target="_blank" rel="noopener"><span class="who"><b>Atharva</b><span>@athralk</span></span><span class="go">Open on X <span aria-hidden="true">↗</span></span></a></li>
+    <li><a href="https://x.com/spr4bhu" target="_blank" rel="noopener"><span class="who"><b>Shashvat</b><span>@spr4bhu</span></span><span class="go">Open on X <span aria-hidden="true">↗</span></span></a></li>
+    <li><a href="https://x.com/4rynv" target="_blank" rel="noopener"><span class="who"><b>Aryan</b><span>@4rynv</span></span><span class="go">Open on X <span aria-hidden="true">↗</span></span></a></li>
+  </ul>
+  <p><a href="../index.html">&larr; Back to blogs</a><a href="https://www.youtube.com/watch?v=MgQbPdiuUTw" target="_blank" rel="noopener">Diffraction Limited’s video</a></p>
+</footer>
 
 <script src="js/three.min.js"></script>
 <script src="js/machine.js"></script>
 <script src="js/build.js"></script>
 <script src="js/encoder.js"></script>
 <script src="js/motion.js"></script>
-<script src="js/loop.js"></script>
 <script src="js/film.js"></script>
 <script src="js/main.js"></script>
 </body>

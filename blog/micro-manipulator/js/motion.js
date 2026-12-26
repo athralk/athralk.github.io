@@ -1,4 +1,4 @@
-/* The end effector in the readme: it follows a path while the switch is on, or goes where the sliders say. */
+/* The end effector in the readme: it follows the chosen path, or goes where the sliders say. */
 /* the path magnified, with the x, y and z part of the position in colour */
 function drawPath(canvas, p, trail) {
   const [c, w, h] = paper(canvas), k = Math.min(w / 24, h / 24), at = v => [w / 2 + (v.y - v.x) * 0.7071 * k * 1.25, h / 2 + ((v.x + v.y) * 0.408 - v.z * 0.816) * k * 1.25];
@@ -17,28 +17,26 @@ function startMotion() {
     Spiral: t => { const u = t % 25.13 / 25.13, q = 1 - Math.abs(2 * u - 1); return V(Math.cos(t * 2) * R * (0.25 + 0.75 * q), Math.sin(t * 2) * R * (0.25 + 0.75 * q), 5 * (2 * q - 1)); },
     'X only': t => V(Math.sin(t) * 6, 0, 0), 'Y only': t => V(0, Math.sin(t) * 6, 0), 'Z only': t => V(0, 0, Math.sin(t) * 6),
   };
-  const p = V(), want = V(), rows = [], toggle = $('moving');
-  let path = 'Circle', t = 0, trail = [];
-  function move(on) { toggle.checked = on; $('movingText').textContent = on ? 'on' : 'off'; if (!on) want.copy(p); }
+  const p = V(), want = V(), rows = [];
+  let path = null, t = 0, trail = [];                                       // path: null while the sliders are in charge
   function choose(name) { path = name; t = 0; trail = []; for (const b of $('modes').children) b.setAttribute('aria-pressed', b.textContent === name); }
-  toggle.onchange = () => move(toggle.checked);
-  for (const n of Object.keys(PATHS)) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { choose(n); move(true); }; $('modes').append(b); }
+  for (const n of Object.keys(PATHS)) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => choose(n); $('modes').append(b); }
   ['X', 'Y', 'Z'].forEach((n, i) => {
     const l = document.createElement('label'), a = document.createElement('span'), o = document.createElement('small'), s = document.createElement('input');
     Object.assign(s, { type: 'range', min: -6, max: 6, step: 0.01, value: 0 }); s.style.setProperty('--c', AXIS_COLOR[i + 1]); s.setAttribute('aria-label', `Move along ${n}, in mm`);
-    s.oninput = () => { if (toggle.checked) move(false); want.setComponent(i, +s.value); };
+    s.oninput = () => { if (path) { choose(null); want.copy(p); } want.setComponent(i, +s.value); };
     l.append(a, o, s); $('axes').append(l); rows.push({ n, a, o, s });
   });
-  const bare = $('bare');
-  bare.onchange = () => { for (const g of [...Object.values(m.frame), ...m.units.slice(1), view.floor]) g.visible = !bare.checked; };
-  choose('Circle'); move(!STILL);
+  const show = bare => { $('bare').setAttribute('aria-pressed', bare); $('whole').setAttribute('aria-pressed', !bare); for (const g of [...Object.values(m.frame), ...m.units.slice(1), view.floor]) g.visible = !bare; };
+  $('bare').onclick = () => show(true); $('whole').onclick = () => show(false);
+  choose(STILL ? null : 'Circle');
 
   view.frame = dt => {
-    if (toggle.checked) { t += dt * 1.1; want.copy(PATHS[path](t)); }
+    if (path) { t += dt * 1.1; want.copy(PATHS[path](t)); }
     p.lerp(want, 1 - Math.exp(-dt * 9));
     trail.push(p.clone()); if (trail.length > 420) trail.shift();
     m.pose(p);
-    rows.forEach((r, i) => { r.a.textContent = `${r.n}  ${(p.getComponent(i) + 0).toFixed(2)} mm`; r.o.textContent = `horn ${(m.angles[i] * 180 / Math.PI).toFixed(1)}°`; if (toggle.checked) r.s.value = p.getComponent(i); });
+    rows.forEach((r, i) => { r.a.textContent = `${r.n}  ${(p.getComponent(i) + 0).toFixed(2)} mm`; r.o.textContent = `horn ${(m.angles[i] * 180 / Math.PI).toFixed(1)}°`; if (path) r.s.value = p.getComponent(i); });
     view.look({ t: [6, 6, 4], half: 106 }); drawPath($('inset'), p, trail);
     view.tag('End effector', V(62, 62, 62).add(p));
   };

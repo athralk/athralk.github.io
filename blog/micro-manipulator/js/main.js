@@ -1,6 +1,5 @@
 /* Loads the parts, starts the film and the readme, and draws whatever is on the screen. */
 (async () => {
-  startLoop();
   try { await Promise.all([loadParts(), document.fonts.ready]); } catch (e) {
     const notice = document.getElementById('notice'); notice.hidden = false;
     notice.textContent = location.protocol === 'file:' ? 'The 3D parts need a small local server. In this folder run: python -m http.server' : 'The 3D parts did not load: ' + e.message;

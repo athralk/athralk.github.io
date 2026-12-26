@@ -44,7 +44,7 @@ function startFilm() {
         assembled(false); m.pose(V());
         const q = smooth(t / 1.7) * smooth((SPIN - t) / 1.4), horn = keys(t, [[1.4, 42.25], [7.2, 62], [13.6, 42.25], [SPIN, 42.25]]);
         scatter(q); m.horns[1].visible = false; closeup.visible = true; pivot.rotation.z = (horn - MID) * Math.PI / 180; view.floor.visible = q < 0.2;
-        read(horn, horn);
+        read(horn);
         if (t > 1.7 && t < 13.5) { view.tag('Magnets', closeup.localToWorld(V(-30 * Math.cos(0.5), 30 * Math.sin(0.5), -6.5))); view.tag('Encoder chip', closeup.localToWorld(V(-34.4, -1, -3))); }
         const c = closeup.localToWorld(V(-16, 0, -5));
         return { t: [c.x, c.y, c.z].map(x => x * q), half: mix(WHOLE.half, 50, q), az: mix(45, -65, q), el: mix(ISO.el, 38, q), left: q };
