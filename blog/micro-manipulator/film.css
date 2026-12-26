@@ -28,11 +28,21 @@
 #track { position: relative; flex: 1; } #track i { position: absolute; top: 15px; width: 1.5px; height: 14px; background: var(--ink); pointer-events: none; }
 #play { width: 96px; padding: 0; }
 
+/* Phones: title, figure, animation, words and controls each get their own band, so nothing overlaps. */
 @media (max-width: 800px) {
-  #name { font-size: 38px; }
-  #caption { left: 5vw; width: 90vw; top: auto; bottom: 11vh; transform: none; } #caption h2 { font-size: 28px; }
-  #fact { display: none; }
-  #fieldView { width: 100vw; height: 22vh; bottom: 42vh; }
-  #position { left: 5vw; right: 5vw; width: auto; top: 11vh; transform: none; font-size: 16px; } #path { display: none; }
+  .film { height: calc(100vh - 64px); height: calc(100svh - 64px); min-height: 440px; --top: 134px; --low: 226px; }
+  #name { top: 18px; font-size: 38px; }
+  #scene { top: var(--top); bottom: var(--low); }
+  #scene canvas { -webkit-mask: linear-gradient(#0000, #000 8% 92%, #0000); mask: linear-gradient(#0000, #000 8% 92%, #0000); }
+  #caption { left: 5vw; width: 90vw; top: calc(100% - var(--low) + 8px); transform: none; } #caption h2 { font-size: 28px; } #caption p { margin-top: 8px; line-height: 1.4; }
+  #fact { left: 5vw; right: 5vw; width: auto; top: 72px; height: 56px; transform: none; display: flex; justify-content: center; align-items: center; gap: 14px; }
+  #fact b { font-size: 46px; white-space: nowrap; } #fact p { margin: 0; font-size: 16px; line-height: 1.25; }
+  #fieldView { width: 100vw; top: calc(var(--top) + (100% - var(--top) - var(--low)) * .54); bottom: var(--low); height: auto; }
+  #position { left: 5vw; right: 5vw; width: auto; top: 88px; transform: none; display: flex; justify-content: space-between; font-size: 17px; }
+  #position p { gap: 8px; } #path { display: none; }
+  #controls { left: 5vw; right: 5vw; bottom: 14px; } #track i { top: 17px; }
   #full { display: none; }
+}
+@media (max-width: 800px) and (max-height: 700px) {       /* short phones: the picture matters more than the figure */
+  .film { --top: 60px; --low: 206px; } #name { top: 12px; font-size: 34px; } #fact { display: none; } #position { top: 58px; font-size: 16px; } #caption h2 { font-size: 24px; }
 }

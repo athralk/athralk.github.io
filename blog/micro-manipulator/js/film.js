@@ -79,7 +79,7 @@ function startFilm() {
     let i = film.length - 1; while (film[i].start > T) i--;
     const f = film[i], t = T - f.start, cam = f.draw(t), wide = innerWidth > 800;
     const near = cam.left || 0;
-    view.look({ ...cam, half: cam.half * (wide ? 1.16 : 1.05), rise: wide ? mix(0.02, 0.06, near) : mix(0.08, 0.22, near) });
+    view.look({ ...cam, half: cam.half * (wide ? 1.16 : mix(0.96, 1.1, near)), rise: wide ? mix(0.02, 0.06, near) : mix(0, 0.22, near) });
 
     const w = words.find(o => T >= o.a && T < o.b);
     if (w && w !== said) { said = w; head.textContent = w.title; text.textContent = w.text; $('fact').children[0].textContent = w.big; $('fact').children[1].textContent = w.note; }

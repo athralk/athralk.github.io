@@ -60,7 +60,7 @@ function makeReader(root) {                       // root holds the elements mar
         c.fillStyle = north ? INK : '#fff'; c.fillRect(X(t - wide), Y(top), 2 * wide * S, 0.75 * S);
       }
       c.strokeStyle = INK; c.lineWidth = 1.5; c.strokeRect(X(t - wide), Y(-CHIP_UP + 0.75), 2 * wide * S, 1.5 * S);
-      c.fillStyle = INK; c.font = `italic 500 ${Math.max(13, 0.75 * S)}px "Instrument Sans", sans-serif`; c.textAlign = 'center'; c.fillText(g.up > 0 ? 'N up' : 'N down', X(t), Y(-CHIP_UP - 0.75) + Math.max(17, S));
+      c.fillStyle = INK; c.font = `italic 500 ${Math.max(S < 14 ? 11 : 13, 0.75 * S)}px "Instrument Sans", sans-serif`; c.textAlign = 'center'; c.fillText(S < 14 ? (g.up > 0 ? 'N↑' : 'N↓') : g.up > 0 ? 'N up' : 'N down', X(t), Y(-CHIP_UP - 0.75) + Math.max(17, S));
     }
     const nx = Math.floor(w / S / 2), L = 0.4 * S;
     for (let t = -nx; t <= nx; t++) for (let z = -1; z <= 5; z++) {
