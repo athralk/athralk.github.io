@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro-manipulator</title>
+<meta name="description" content="A 3D-printed XYZ stage with magnetic encoders and closed-loop motors. Watch it build itself, then try how it works.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 16 3 9M16 16l13-7M16 16v14' stroke='%23df5530' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%2324262b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<p id="notice" hidden></p>
+
+<section class="film" id="film" aria-label="Film: how the micro-manipulator is built and how it works">
+  <div class="view" id="scene"></div>
+  <h1 id="name">Micro&#8209;manipulator</h1>
+  <div id="caption"><h2></h2><p></p></div>
+  <div id="fact"><b></b><p></p></div>
+  <div class="view" id="fieldView" data-r="field"></div>
+  <div id="position"><p></p><p></p><p></p><canvas id="path"></canvas></div>
+  <div id="veil"></div>
+  <div id="controls">
+    <button id="play">Pause</button>
+    <div id="track"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the film"></div>
+    <button id="full">Full screen</button>
+  </div>
+</section>
+<a id="more" href="#readme">How it works, and try it yourself <span aria-hidden="true">↓</span></a>
+
+<main id="readme">
+<section class="intro">
+  <h2>An XYZ stage that knows where it is</h2>
+  <div>
+    <p>The micro-manipulator positions a small sample under a microscope or a lithography setup. Three stepper motors move one block along X, Y and Z. A magnetic encoder on every motor checks each move, and the controller corrects it.</p>
+    <dl class="facts"><div><dt>Least count</dt><dd>&lt; 5 µm</dd></div><div><dt>Directions</dt><dd>X, Y, Z</dd></div><div><dt>Encoder</dt><dd>12 bit</dd></div><div><dt>Corrections</dt><dd>1000 a second</dd></div></dl>
+  </div>
+</section>
+
+<section id="motion">
+  <div class="head"><h2>Move the end effector</h2><p>Each horn pushes one pair of rods along one direction. The rods of a pair stay parallel, so the block slides without turning.</p></div>
+  <div class="stagebox">
+    <div class="view" id="motionView"></div>
+    <div class="side">
+      <label class="switch"><input id="moving" type="checkbox" role="switch" checked><i></i><span>Movement <b id="movingText">on</b></span></label>
+      <p class="quiet">Choose a path, or drag the sliders to move it yourself.</p>
+      <div class="modes" id="modes"></div>
+      <div id="axes"></div>
+      <label class="switch small"><input id="bare" type="checkbox" role="switch"><i></i><span>Show only the moving parts</span></label>
+      <canvas id="inset" role="img" aria-label="Path of the end effector, magnified"></canvas>
+    </div>
+  </div>
+</section>
+
+<section id="loop" class="tint">
+  <div class="head"><h2>Why it needs feedback</h2><p>A motor alone cannot tell where it ended up. Switch the feedback off, then give it a push.</p></div>
+  <canvas id="loopChart" role="img" aria-label="Target and real position of one motor over time"></canvas>
+  <div class="control">
+    <label class="switch"><input id="feedback" type="checkbox" role="switch" checked><i></i><span>Feedback <b id="feedbackText">on</b></span></label>
+    <button id="target">New target</button><button id="shove">Push it</button><output id="error"></output>
+  </div>
+  <ol class="four">
+    <li><h3>Read</h3><p>The encoder gives the direction of the magnetic field as a number from 0 to 4095.</p></li>
+    <li><h3>Translate</h3><p>The ESP32 adds up whole turns. A table from calibration turns the count into a true angle.</p></li>
+    <li><h3>Compare</h3><p>That angle is held against where the horn should be at this moment.</p></li>
+    <li><h3>Correct</h3><p>The magnetic field in the motor is shifted a little, and the loop starts again 1 ms later.</p></li>
+  </ol>
+  <p class="fine">A simplified simulation, slowed down. It is not recorded data.</p>
+</section>
+
+<section id="encoder">
+  <div class="head"><h2>What the encoder sees</h2><p>17 magnets on the horn sweep past a chip that stays still. Turn the horn and watch the field.</p></div>
+  <div class="control">
+    <label for="hornAngle">Turn the horn</label>
+    <input id="hornAngle" type="range" min="4" max="80.5" step="0.01" value="42">
+    <button id="hornPlay">Pause</button><button id="push">Push the horn</button>
+  </div>
+  <div class="pair">
+    <figure><div class="view" id="hornView"></div><figcaption>Every second magnet is flipped.</figcaption></figure>
+    <figure><div class="view" data-r="field"></div><figcaption>The field around the chip, seen from behind it. Each needle is a tiny compass. The large arrow is what the chip reports.</figcaption></figure>
+  </div>
+  <div class="reading">
+    <canvas data-r="dial" role="img" aria-label="Field direction measured by the chip"></canvas>
+    <div>
+      <p class="big"><output data-r="count">0</output><small>of 4096</small></p>
+      <div data-r="bits" aria-label="The same number as 12 bits"></div>
+      <dl><div><dt>Whole turns counted</dt><dd data-r="turns"></dd></div><div><dt>Horn, from the left stop</dt><dd data-r="deg"></dd></div><div><dt>Off target</dt><dd data-r="off"></dd></div></dl>
+    </div>
+    <figure><canvas data-r="chart" role="img" aria-label="The encoder number repeats across the travel; counting the turns makes one straight line"></canvas><figcaption>Coloured: the raw number, which starts again every 11.25°. Dark: the same readings with whole turns added.</figcaption></figure>
+  </div>
+  <p class="fine">Calculated from 17 ideal magnets at their real positions. The chip’s sensors are drawn as four. The correction is slowed down.</p>
+</section>
+
+</main>
+<footer><p><a href="../index.html">&larr; Back to blogs</a></p><p>By <a href="https://github.com/spr4bhu">Shashvat</a>, <a href="https://github.com/athralk">Atharva</a> and Aryan. <a href="https://github.com/spr4bhu/micro-manipulator">Code and files on GitHub</a>. Horn, stage and actuator layout from <a href="https://github.com/0x23/MicroManipulatorStepper">MicroManipulatorStepper</a>, <a href="stl/LICENSE-MicroManipulatorStepper">MIT license</a>.</p></footer>
+
+<script src="js/three.min.js"></script>
+<script src="js/machine.js"></script>
+<script src="js/build.js"></script>
+<script src="js/encoder.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/loop.js"></script>
+<script src="js/film.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

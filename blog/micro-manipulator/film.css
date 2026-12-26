@@ -1,0 +1,38 @@
+/* The film: title on top, animation in the middle, words on the left, figures on the right. */
+.film { position: relative; height: calc(100vh - 64px); height: calc(100dvh - 64px); min-height: 480px; overflow: hidden; background: var(--paper); --side: 23vw; }
+.film:fullscreen { height: 100vh; }
+.film.idle { cursor: none; }
+#scene { position: absolute; inset: 0; }
+@media (min-width: 801px) {       /* parts dissolve before they reach the words */
+  #scene canvas { -webkit-mask: linear-gradient(90deg, #0000 var(--side), #000 calc(var(--side) + 4vw) calc(96vw - var(--side)), #0000 calc(100vw - var(--side))), linear-gradient(#0000 13vh, #000 18vh 89vh, #0000 94vh); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #0000 var(--side), #000 calc(var(--side) + 4vw) calc(96vw - var(--side)), #0000 calc(100vw - var(--side))) intersect, linear-gradient(#0000 13vh, #000 18vh 89vh, #0000 94vh); }
+}
+#name, #caption, #fact, #fieldView, #position, #controls { position: absolute; }
+#caption, #fact, #fieldView, #position { opacity: 0; pointer-events: none; }
+#name { z-index: 2; top: 3.5vh; left: 0; right: 0; text-align: center; font-size: clamp(38px, min(5vw, 9vh), 92px); pointer-events: none; }
+
+#caption { left: 3.5vw; top: 50%; width: calc(var(--side) - 2vw); transform: translateY(-50%); }
+#caption h2 { font-size: clamp(30px, 3.1vw, 54px); }
+#caption p, #fact p { font-size: clamp(17px, 1.35vw, 23px); margin-top: 14px; }
+#fact, #position { right: 3.5vw; top: 50%; width: calc(var(--side) - 2vw); transform: translateY(-50%); }
+#fact b { display: block; font-weight: 500; font-size: clamp(56px, 7.4vw, 132px); line-height: .9; letter-spacing: -.05em; color: var(--x); }
+
+#fieldView { left: 50%; bottom: 10.5vh; width: 47vw; height: 34vh; transform: translateX(-50%); }
+.line { display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px solid var(--line); } .line b { font-weight: 500; font-variant-numeric: tabular-nums; }
+#position { font-size: clamp(18px, 1.6vw, 26px); font-variant-numeric: tabular-nums; }
+#position p { display: flex; justify-content: space-between; max-width: none; }
+#path { width: 100%; height: 26vh; display: block; margin-top: 2vh; }
+
+#veil { position: absolute; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; }
+#controls { left: 3.5vw; right: 3.5vw; bottom: 2.4vh; display: flex; gap: 18px; align-items: center; transition: opacity .5s; }
+.idle #controls:not(:focus-within) { opacity: 0; }
+#track { position: relative; flex: 1; } #track i { position: absolute; top: 15px; width: 1.5px; height: 14px; background: var(--ink); pointer-events: none; }
+#play { width: 96px; padding: 0; }
+
+@media (max-width: 800px) {
+  #name { font-size: 38px; }
+  #caption { left: 5vw; width: 90vw; top: auto; bottom: 11vh; transform: none; } #caption h2 { font-size: 28px; }
+  #fact { display: none; }
+  #fieldView { width: 100vw; height: 22vh; bottom: 42vh; }
+  #position { left: 5vw; right: 5vw; width: auto; top: 11vh; transform: none; font-size: 16px; } #path { display: none; }
+  #full { display: none; }
+}
